@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MapPin, Building2, Smartphone } from "lucide-react";
+import { MapPin, Building2, Smartphone, Mail } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/ui/Container";
 import ContactForm from "@/components/ContactForm";
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const info = [
+  { icon: Mail, title: "Email us", desc: "admin@ecolaneng.com", href: "mailto:admin@ecolaneng.com" },
   { icon: MapPin, title: "Where we are", desc: "Nigeria, nationwide" },
   { icon: Building2, title: "Partnerships", desc: "Estates, universities & corporate campuses" },
   { icon: Smartphone, title: "Riders", desc: "Launching across Nigeria in 2026" },
@@ -44,7 +45,16 @@ export default function ContactPage() {
                       <p className="font-display text-sm font-bold text-brand-ink">
                         {item.title}
                       </p>
-                      <p className="text-sm text-brand-ink/60">{item.desc}</p>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="text-sm text-brand-ink/60 hover:text-brand-green-dark"
+                        >
+                          {item.desc}
+                        </a>
+                      ) : (
+                        <p className="text-sm text-brand-ink/60">{item.desc}</p>
+                      )}
                     </div>
                   </div>
                 ))}

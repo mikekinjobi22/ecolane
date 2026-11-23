@@ -11,14 +11,38 @@ const reasons = [
 ];
 
 export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus("sending");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          organization: data.get("organization"),
+          reason: data.get("reason"),
+          message: data.get("message"),
+        }),
+      });
+
+      if (!res.ok) throw new Error("Failed to send");
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   }
 
-  if (submitted) {
+  if (status === "sent") {
     return (
       <div className="flex flex-col items-center justify-center rounded-3xl border border-brand-ink/10 bg-brand-mist px-8 py-16 text-center">
         <CheckCircle2 className="text-brand-green-dark" size={40} />
@@ -44,6 +68,7 @@ export default function ContactForm() {
           </label>
           <input
             required
+            name="name"
             type="text"
             placeholder="Your name"
             className="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm outline-none focus:border-brand-green"
@@ -55,6 +80,7 @@ export default function ContactForm() {
           </label>
           <input
             required
+            name="email"
             type="email"
             placeholder="you@email.com"
             className="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm outline-none focus:border-brand-green"
@@ -67,6 +93,7 @@ export default function ContactForm() {
           Organization (optional)
         </label>
         <input
+          name="organization"
           type="text"
           placeholder="Estate, university, company..."
           className="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm outline-none focus:border-brand-green"
@@ -77,7 +104,10 @@ export default function ContactForm() {
         <label className="text-sm font-semibold text-brand-ink">
           What&apos;s this about?
         </label>
-        <select className="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm outline-none focus:border-brand-green">
+        <select
+          name="reason"
+          className="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm outline-none focus:border-brand-green"
+        >
           {reasons.map((r) => (
             <option key={r}>{r}</option>
           ))}
@@ -90,17 +120,27 @@ export default function ContactForm() {
         </label>
         <textarea
           required
+          name="message"
           rows={4}
           placeholder="Tell us a bit about your location or question..."
           className="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm outline-none focus:border-brand-green"
         />
       </div>
 
+      {status === "error" && (
+        <p className="mt-4 text-sm font-semibold text-red-600">
+          Something went wrong sending your message. Please try again or
+          email us directly.
+        </p>
+      )}
+
       <button
         type="submit"
-        className="font-display mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-3.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-green-light"
+        disabled={status === "sending"}
+        className="font-display mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-3.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-green-light disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Send message <ArrowRight size={16} />
+        {status === "sending" ? "Sending..." : "Send message"}
+        <ArrowRight size={16} />
       </button>
     </form>
   );
