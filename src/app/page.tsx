@@ -126,6 +126,7 @@ export default function Home() {
             alt=""
             fill
             priority
+            sizes="(max-width: 639px) 100vw, 1px"
             className="object-cover sm:hidden"
           />
           <Image
@@ -133,6 +134,7 @@ export default function Home() {
             alt=""
             fill
             priority
+            sizes="(min-width: 640px) 100vw, 1px"
             className="hidden object-cover sm:block"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/30 via-brand-ink/35 to-brand-ink/40 sm:from-brand-ink/55 sm:via-brand-ink/35 sm:to-brand-ink/25" />
@@ -201,6 +203,7 @@ export default function Home() {
                     src={card.image}
                     alt={card.title}
                     fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-contain p-6"
                   />
                 </div>
@@ -246,6 +249,7 @@ export default function Home() {
                 src="/images/scooter-qr-lock.jpg"
                 alt="Scanning the QR code on an Ecolane e-scooter to release the smart lock"
                 fill
+                sizes="(min-width: 1024px) 300px, 100vw"
                 className="object-cover"
               />
             </div>
@@ -306,6 +310,7 @@ export default function Home() {
                       src={item.image}
                       alt={item.imageAlt ?? ""}
                       fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover"
                     />
                   </div>
@@ -351,6 +356,7 @@ export default function Home() {
                     src={g.src}
                     alt={g.alt}
                     fill
+                    sizes="(min-width: 1024px) 25vw, 50vw"
                     className="object-cover"
                   />
                 </div>
@@ -448,6 +454,7 @@ export default function Home() {
                     src={image}
                     alt={label}
                     fill
+                    sizes="(min-width: 1024px) 25vw, 50vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/85 via-brand-ink/10 to-transparent" />
@@ -547,7 +554,7 @@ export default function Home() {
                         <Image
                           src="/images/icon-mark.png"
                           alt=""
-                          width={28}
+                          width={34}
                           height={28}
                         />
                       </div>
@@ -575,6 +582,7 @@ export default function Home() {
                         src="/images/ops-center-dashboard.jpg"
                         alt=""
                         fill
+                        sizes="224px"
                         className="object-cover"
                       />
                     </div>

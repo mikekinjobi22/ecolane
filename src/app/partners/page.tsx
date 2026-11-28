@@ -107,6 +107,7 @@ export default function PartnersPage() {
                     src={m.image}
                     alt={m.title}
                     fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className={m.fit === "contain" ? "object-contain p-4" : "object-cover"}
                   />
                 </div>
@@ -148,6 +149,7 @@ export default function PartnersPage() {
               src="/images/ebike-render-green.jpg"
               alt="Ecolane e-bike studio render in green, partner-branded battery pack"
               fill
+              sizes="100vw"
               className="object-cover"
             />
           </div>

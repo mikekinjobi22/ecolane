@@ -15,7 +15,7 @@ export default function Logo({ variant = "dark", className = "" }: LogoProps) {
         <Image
           src="/images/icon-mark.png"
           alt="Ecolane"
-          width={34}
+          width={28}
           height={28}
           className="h-full w-full object-contain"
           priority

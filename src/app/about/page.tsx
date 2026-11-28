@@ -171,6 +171,7 @@ export default function AboutPage() {
               src="/images/ebike-fattire-indoor.jpg"
               alt="Fat-tire e-bike platform under evaluation for the Ecolane fleet"
               fill
+              sizes="100vw"
               className="object-cover"
             />
           </div>
@@ -247,6 +248,7 @@ export default function AboutPage() {
                   src="/images/ops-center-dashboard.jpg"
                   alt="Ecolane 24/7 fleet operations"
                   fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -310,6 +312,7 @@ export default function AboutPage() {
               src="/images/ebike-render-green-closeup.jpg"
               alt="Close-up of the Ecolane e-bike frame and branded battery pack"
               fill
+              sizes="100vw"
               className="object-cover"
             />
           </div>

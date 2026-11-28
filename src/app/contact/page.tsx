@@ -65,6 +65,7 @@ export default function ContactPage() {
                   src="/images/scooter-qr-lock.jpg"
                   alt="Scanning the QR code on an Ecolane e-scooter to release the smart lock"
                   fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"
                 />
               </div>

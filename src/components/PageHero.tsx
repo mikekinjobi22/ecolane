@@ -38,7 +38,13 @@ export default function PageHero({
           </div>
           {image && (
             <div className="relative mt-10 h-56 overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl sm:h-72 lg:mt-0 lg:h-80">
-              <Image src={image} alt={imageAlt ?? ""} fill className="object-cover" />
+              <Image
+                src={image}
+                alt={imageAlt ?? ""}
+                fill
+                sizes="(min-width: 1024px) 320px, 100vw"
+                className="object-cover"
+              />
             </div>
           )}
         </div>

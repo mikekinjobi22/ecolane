@@ -107,6 +107,7 @@ export default function ServicesPage() {
               src="/images/ebike-prototype-shop.jpg"
               alt="Early Ecolane e-bike prototype fitted with branding"
               fill
+              sizes="100vw"
               className="object-cover"
             />
           </div>
@@ -155,6 +156,7 @@ export default function ServicesPage() {
                 src="/images/scooter-qr-lock.jpg"
                 alt="Scanning the QR code on an Ecolane e-scooter to release the smart lock"
                 fill
+                sizes="(min-width: 1024px) 300px, 100vw"
                 className="object-cover"
               />
             </div>
@@ -207,6 +209,7 @@ export default function ServicesPage() {
               src="/images/ops-center-dashboard.jpg"
               alt="Ecolane 24/7 fleet operations dashboard showing live GPS tracking across Nigeria"
               fill
+              sizes="100vw"
               className="object-cover"
             />
           </div>
