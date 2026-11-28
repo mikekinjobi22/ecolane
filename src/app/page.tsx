@@ -143,7 +143,7 @@ export default function Home() {
             <Badge tone="dark">Electric mobility for Nigeria</Badge>
             <h1 className="font-display mt-6 text-balance text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
               Move Freely.{" "}
-              <span className="text-brand-green-light">Move Smarter.</span>
+              <span className="text-brand-green-light">Ride Smarter.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
               Technology-enabled shared electric mobility, transforming

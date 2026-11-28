@@ -26,7 +26,7 @@ export default function Logo({ variant = "dark", className = "" }: LogoProps) {
           ECOLANE
         </span>
         <span className={`text-[9px] font-semibold tracking-[0.2em] ${sub}`}>
-          MOVE FREELY. MOVE SMARTER.
+          MOVE FREELY. RIDE SMARTER.
         </span>
       </span>
     </span>

@@ -78,13 +78,13 @@ export default function AboutPage() {
                 Our motto
               </p>
               <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-brand-ink">
-                Move Freely. Move Smarter.
+                Move Freely. Ride Smarter.
               </h2>
               <p className="mt-5 leading-relaxed text-brand-ink/60">
                 &ldquo;Move Freely&rdquo; reflects the convenience of
                 accessing a shared e-bike or scooter when and where it&apos;s
                 needed, without owning and maintaining a personal vehicle.
-                &ldquo;Move Smarter&rdquo; reflects the use of digital tools,
+                &ldquo;Ride Smarter&rdquo; reflects the use of digital tools,
                 connected devices and organised operations to make
                 short-distance journeys more efficient and responsive.
               </p>

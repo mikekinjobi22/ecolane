@@ -16,7 +16,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Ecolane | Move Freely. Move Smarter.",
+  title: "Ecolane | Move Freely. Ride Smarter.",
   description:
     "Ecolane is a technology-enabled shared electric mobility service bringing e-bikes and e-scooters to Nigeria, nationwide.",
 };

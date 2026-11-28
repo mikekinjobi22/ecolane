@@ -104,7 +104,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {YEAR} Ecolane Limited. All rights reserved.</p>
-          <p>Nigeria, nationwide &mdash; Move Freely. Move Smarter.</p>
+          <p>Nigeria, nationwide &mdash; Move Freely. Ride Smarter.</p>
         </div>
       </Container>
     </footer>
